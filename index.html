@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>質感好物分享 | 您的專業生活選物提案</title>
+    <!-- 引入 Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- 引入 Font Awesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body>
+    <!-- 頂部導航 -->
+    <header class="header">
+        <div class="container header-content">
+            <div class="logo">
+                <a href="#"><h1>質感<span>好物</span>分享</h1></a>
+            </div>
+            <nav class="desktop-nav">
+                <ul class="nav-links">
+                    <li><a href="#">首頁</a></li>
+                    <li><a href="#categories">熱門分類</a></li>
+                    <li><a href="#featured">今日精選</a></li>
+                    <li><a href="#about">關於我們</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+        <!-- 手機版選單 -->
+        <nav class="mobile-nav" id="mobile-nav">
+            <a href="#">首頁</a>
+            <a href="#categories">熱門分類</a>
+            <a href="#featured">今日精選</a>
+            <a href="#about">關於我們</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 首頁 Banner -->
+        <section class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <div class="hero-card">
+                    <h2>幫你把關每一件值得入手的好物</h2>
+                    <p>每日更新質感選物，陪你買對不買貴</p>
+                    <a href="#featured" class="btn-primary">探索今日精選</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 分類區 -->
+        <section id="categories" class="section bg-cream">
+            <div class="container">
+                <div class="section-header">
+                    <h2>熱門分類</h2>
+                    <div class="line"></div>
+                </div>
+                <div class="category-grid" id="category-grid">
+                    <!-- 分類將由 JavaScript 動態生成 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 搜尋與篩選列 -->
+        <section class="filter-bar">
+            <div class="container filter-wrapper">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="search-input" placeholder="輸入關鍵字尋找好物...">
+                </div>
+                <div class="filter-controls">
+                    <select id="sort-select" class="custom-select">
+                        <option value="default">預設排序</option>
+                        <option value="low-high">價格：由低到高</option>
+                        <option value="high-low">價格：由高到低</option>
+                    </select>
+                    <button id="reset-btn" class="btn-outline">清除篩選</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 商品精選 -->
+        <section id="featured" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>今日精選商品</h2>
+                    <p class="subtitle">為您挑選真正提升生活品質的質感單品</p>
+                </div>
+                <div class="product-grid" id="product-grid">
+                    <!-- 商品卡片將由 JavaScript 動態生成 -->
+                </div>
+                <div id="empty-state" class="empty-state hidden">
+                    <i class="fa-solid fa-box-open"></i>
+                    <p>目前沒有符合條件的好物，換個關鍵字試試吧！</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 為什麼選擇我們 -->
+        <section class="section bg-beige">
+            <div class="container why-us">
+                <div class="section-header">
+                    <h2>陪伴式選物提案</h2>
+                    <p class="accent-text">比起促銷，我們更在意您的生活體驗</p>
+                </div>
+                <div class="why-grid">
+                    <div class="why-card">
+                        <div class="icon-box"><i class="fa-solid fa-shield-check"></i></div>
+                        <h3>嚴選商品來源</h3>
+                        <p>過濾複雜評價，只推薦高回購率與口碑穩定的優質好物。</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h3>每日更新清單</h3>
+                        <p>緊跟流行趨勢，天天為您發掘具備生活美學的各類新品。</p>
+                    </div>
+                    <div class="why-card">
+                        <div class="icon-box"><i class="fa-solid fa-hourglass-half"></i></div>
+                        <h3>節省搜尋時間</h3>
+                        <p>不需再大海撈針，我們已為您完成比價與規格的初步審核。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 關於平台 -->
+        <section id="about" class="section about-section">
+            <div class="container about-content">
+                <h2>關於質感好物分享</h2>
+                <div class="line"></div>
+                <p>「質感好物分享」是一個專注於生活選物的導購平台。我們整理來自各大電商平台的熱門商品，希望透過美學與實用的視角，幫助您更輕鬆、更優雅地找到適合自己的生活良伴。我們相信，好的生活不一定要昂貴，但一定要適合自己。</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- 頁腳 -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-info">
+                <h3>質感好物分享</h3>
+                <p>幫您把關每一件值得入手的好物。</p>
+            </div>
+            <div class="footer-links">
+                <h4>快速連結</h4>
+                <ul>
+                    <li><a href="#">首頁</a></li>
+                    <li><a href="#categories">熱門分類</a></li>
+                    <li><a href="#about">關於我們</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; <span id="current-year"></span> 質感好物分享. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
